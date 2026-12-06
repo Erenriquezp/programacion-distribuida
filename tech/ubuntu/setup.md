@@ -28,3 +28,20 @@ docker image ls
   <user username="tomcat" password="s3cret" roles="manager-gui"/>
   ```
 - Despliegue: `http://localhost:8080` → Manager App → "Archivo WAR a desplegar".
+
+## Caddy (binario)
+```bash
+chmod +x caddy_linux_amd64
+./caddy_linux_amd64 --version            # v2.11.9
+./caddy_linux_amd64 validate --config Caddyfile
+sudo ./caddy_linux_amd64 run --config <ruta>/deployment/proxy-caddy/Caddyfile
+```
+- `sudo` porque el log se escribe en `/var/log/caddy/access.log`.
+
+## Traefik (binario)
+- Descarga: `https://github.com/traefik/traefik/releases` → `traefik_v3.8.0_linux_amd64.tar.gz`.
+```bash
+tar xzf traefik_v3.8.0_linux_amd64.tar.gz
+./traefik version
+sudo ./traefik --configFile=<ruta>/deployment/proxy-traefik/traefik.yml
+```

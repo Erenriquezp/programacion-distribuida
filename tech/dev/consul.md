@@ -51,6 +51,26 @@ public class AuthorsLifecycle {
 ```
 - El id debe ser único por instancia (incluye host:puerto).
 
+## Health check HTTP
+```java
+@Path("/ping")
+public class PingRest {
+    @GET public String ping() { return "pong"; }
+}
+```
+```java
+String host = InetAddress.getLocalHost().getHostName();
+var check = new CheckOptions()
+        .setHttp("http://%s:%d/ping".formatted(host, appPort))
+        .setInterval("10s")
+        .setDeregisterAfter("10s"); // Consul aplica mínimo 1 min
+new ServiceOptions().setName("app-authors").setId(serviceId)
+        .setAddress(host).setPort(appPort)
+        .setCheckOptions(check);
+```
+- Instancia caída → check *critical* → se excluye del descubrimiento y luego se da de baja.
+- Consultar el catálogo desde código: `client.catalogServiceNodes("app-authors")`.
+
 ## Descubrimiento con SmallRye Stork
 ```kotlin
 implementation("io.quarkus:quarkus-smallrye-stork")
@@ -64,6 +84,32 @@ quarkus.stork.app-authors.service-discovery.consul-host=127.0.0.1
 quarkus.stork.app-authors.service-discovery.consul-port=8500
 quarkus.stork.app-authors.service-discovery.refresh-period=5s
 quarkus.stork.app-authors.load-balancer.type=round-robin
+```
+Nombre lógico distinto del registrado en Consul:
+```java
+@RegisterRestClient(baseUri = "stork://authors-api")
+```
+```properties
+quarkus.stork.authors-api.service-discovery.type=consul
+quarkus.stork.authors-api.service-discovery.application=app-authors
+quarkus.stork.authors-api.load-balancer.type=round-robin
+```
+
+Lista estática (sin Consul):
+```kotlin
+implementation("io.smallrye.stork:stork-service-discovery-static-list")
+```
+```properties
+quarkus.stork.authors-api.service-discovery.type=static
+quarkus.stork.authors-api.service-discovery.address-list=http://localhost:8070,http://localhost:8071
+quarkus.stork.authors-api.load-balancer.type=round-robin
+```
+
+API programática:
+```java
+Service svc = Stork.getInstance().getService("authors-api");
+List<ServiceInstance> list = svc.getInstances().await().indefinitely();
+ServiceInstance i = svc.getLoadBalancer().selectServiceInstance(list);
 ```
 - `stork://<nombre>` también funciona con `RestClientBuilder.baseUri(...)`.
 - Sin `quarkus-jackson` el build falla (`checkThatJacksonExtensionIsUsedWhenConsulIsOnTheClasspath`).

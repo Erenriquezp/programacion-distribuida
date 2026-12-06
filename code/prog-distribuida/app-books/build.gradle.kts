@@ -43,6 +43,8 @@ dependencies {
     implementation("io.smallrye.stork:stork-service-discovery-consul")
     implementation("io.quarkus:quarkus-jackson")
 
+    implementation("io.smallrye.stork:stork-service-discovery-static-list")
+
 }
 
 tasks.withType<JavaCompile> {
