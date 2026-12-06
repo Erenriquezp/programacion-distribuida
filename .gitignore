@@ -8,6 +8,7 @@ _inbox/
 _archivo/
 materials/
 bibliography/
+anki/
 
 # Generados e IDE
 build/
