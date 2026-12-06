@@ -36,7 +36,17 @@ Proyectos: [`app-authors`](../code/prog-distribuida/app-authors), [`app-books`](
 | Cliente conoce | Registro (Consul) | Solo la URL del gateway |
 | Ejemplos | Stork, Spring Cloud LoadBalancer | Caddy, Traefik, Nginx, HAProxy |
 
-- **API Gateway**: punto de entrada único; enruta por prefijo de ruta, balancea y verifica salud.
+- **API Gateway**: punto de entrada único; enruta por prefijo de ruta, balancea y verifica salud. Otras funciones: autenticación, TLS, rate limiting, agregación, logs. Sin lógica de negocio (riesgo de cuello de botella/monolito).
+- **BFF** (*Backend for Frontend*): un gateway por tipo de cliente (web, móvil).
+- **Service mesh** (Istio, Linkerd): proxy *sidecar* junto a cada servicio que gestiona descubrimiento, balanceo, reintentos y TLS fuera del código.
+
+| Algoritmo | Criterio |
+|---|---|
+| Round robin | Turnos en orden |
+| Weighted round robin | Turnos proporcionales a un peso |
+| Least connections | Instancia con menos conexiones activas |
+| Random | Al azar |
+| IP hash | Mismo cliente → misma instancia |
 
 ### Caddy (balanceador estático)
 - `Caddyfile`: escucha en `:9091`, `auto_https off`, log de acceso.

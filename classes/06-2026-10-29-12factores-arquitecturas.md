@@ -4,10 +4,12 @@ Factores anteriores: [04](04-2026-10-23-serverless-arquitecturas-12factores.md#t
 
 | # | Factor | Regla |
 |---|---|---|
-| IX | **Disposability** | La app es desechable: arranca rápido y se detiene limpiamente bajo demanda (elastic scaling) |
-| X | **Dev/prod parity** | Minimizar las diferencias entre todos los ambientes (dev, test, prod) |
+| IX | **Disposability** | La app es desechable: arranca rápido y se detiene limpiamente bajo demanda (elastic scaling); cierre ordenado al recibir `SIGTERM` y robusta ante muerte súbita |
+| X | **Dev/prod parity** | Minimizar las diferencias entre ambientes (dev, test, prod) en tiempo (desplegar seguido), personal (quien desarrolla despliega) y herramientas (mismos backing services; contenedores) |
 | XI | **Logs** | La app emite logs como flujo de eventos (stdout) en formato estructurado; herramientas externas los recolectan y gestionan (Logstash, Fluentd) |
-| XII | **Admin processes** | Tareas administrativas (migraciones, conversiones) como scripts versionados en el repositorio, ejecutados de forma automatizada |
+| XII | **Admin processes** | Tareas administrativas (migraciones, conversiones) como scripts versionados en el repositorio, ejecutados de forma automatizada en el mismo entorno y release que la app (p. ej. Flyway al arrancar) |
+
+**Beyond the Twelve-Factor App** (K. Hoffman) añade: XIII *API first* (contrato antes que implementación), XIV *Telemetry* (métricas, health, trazas), XV *Authentication & authorization* (seguridad desde el diseño).
 
 ## Arquitectura tradicional vs. microservicios
 

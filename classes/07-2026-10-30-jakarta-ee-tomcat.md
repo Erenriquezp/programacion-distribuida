@@ -14,7 +14,14 @@ Especificaciones: <https://jakarta.ee/specifications>
 - **Tomcat** no es servidor Jakarta EE completo: es un contenedor de Servlets/JSP.
 
 ## MicroProfile
-Especificación para construir microservicios usando Jakarta EE (Config, Health, Metrics, Fault Tolerance, REST Client…).
+Especificación de Eclipse Foundation para construir microservicios usando Jakarta EE (Config, Health, Metrics, Fault Tolerance, REST Client…). Es una especificación: el código es portable entre implementaciones.
+
+| Base Jakarta (Core Profile) | APIs MicroProfile |
+|---|---|
+| CDI, REST, JSON-B, JSON-P, Annotations, Interceptors | Config, REST Client, Fault Tolerance, Health, Telemetry (métricas y trazas; en MP 7 reemplaza a Metrics/OpenTracing), OpenAPI, JWT Auth |
+
+- Implementaciones: Quarkus, Payara Micro, Open Liberty, Helidon MP, WildFly.
+- **Payara Micro** (bibliografía básica): runtime MicroProfile de un solo JAR; `java -jar payara-micro.jar --deploy app.war`; `--outputUberJar` genera un uber JAR; instancias en clúster automático (Hazelcast).
 
 ## Docker en Linux
 - Instalación vía snap.

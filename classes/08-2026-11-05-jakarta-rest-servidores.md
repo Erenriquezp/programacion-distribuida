@@ -7,6 +7,30 @@
 | Aplicación tradicional | Llevar la app al servidor | `web01` (WAR en TomEE) |
 | Distribuida | Llevar el servidor a la app | `web02` (RESTEasy + Undertow) |
 
+## REST (Fielding)
+Estilo arquitectónico basado en **recursos** identificados por URI y manipulados con verbos HTTP; representación usual JSON.
+
+| Restricción | Idea |
+|---|---|
+| Cliente-servidor | Separación de responsabilidades |
+| Stateless | Cada petición lleva todo lo necesario; el servidor no guarda sesión |
+| Cacheable | Respuestas marcan si se pueden cachear |
+| Interfaz uniforme | URIs, verbos estándar, representaciones, HATEOAS |
+| Sistema en capas | Proxies/gateways intermedios transparentes |
+| Code on demand (opcional) | El servidor puede enviar código ejecutable |
+
+| Verbo | Uso | Seguro | Idempotente |
+|---|---|---|---|
+| GET | Leer | Sí | Sí |
+| POST | Crear | No | No |
+| PUT | Reemplazar | No | Sí |
+| PATCH | Modificar parcial | No | No |
+| DELETE | Eliminar | No | Sí |
+
+- Códigos: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 404 Not Found, 500 Internal Server Error, 503 Service Unavailable.
+- Modelo de madurez de Richardson: 0 (un endpoint, RPC) → 1 (recursos) → 2 (verbos HTTP) → 3 (HATEOAS).
+- **OpenAPI**: contrato que describe la API (rutas, tipos, códigos); MicroProfile OpenAPI lo genera desde las anotaciones (Swagger UI).
+
 ## Jakarta RESTful Web Services
 Estándar mínimo para exponer recursos REST: `jakarta.ws.rs:jakarta.ws.rs-api:4.0.0`.
 - La dependencia es solo la **API**: en ejecución hace falta una implementación.
@@ -18,6 +42,8 @@ Estándar mínimo para exponer recursos REST: `jakarta.ws.rs:jakarta.ws.rs-api:4
 | `@Path("/hola")`, `@Path("/{name}")` | Ruta del recurso y del método |
 | `@GET`, `@Produces("text/plain")` | Verbo HTTP y tipo de respuesta |
 | `@PathParam("name")` | Parámetro de la ruta |
+| `@POST`, `@PUT`, `@DELETE`, `@Consumes` | Resto de verbos y tipo de la petición |
+| `@QueryParam`, `Response` | Parámetro `?x=`; respuesta con código y cuerpo (`Response.ok(...)`, `status(404)`) |
 
 ## `web01`: WAR en servidor de aplicaciones
 - Proyecto: [`web01`](../code/prog-distribuida/web01), paquete `com.prog.web01`.
@@ -44,3 +70,13 @@ cd web02/build/install/web02/bin
 ```
 
 - La clase principal se pasa como argumento porque `build.gradle.kts` no define `mainClass`.
+
+## Servidores embebidos y empaquetado
+- Servidores embebibles: Undertow (RESTEasy, WildFly), Jetty, Netty/Vert.x (Quarkus, Helidon), Tomcat embebido (Spring Boot).
+
+| Empaquetado | Contenido | Ejemplo |
+|---|---|---|
+| WAR (*thin*) | Solo la app; el servidor la aloja | `web01` en TomEE |
+| Fat / uber JAR | App + dependencias + servidor en un JAR | `web03-all.jar`, Spring Boot `bootJar` |
+| Hollow JAR | Solo el runtime; la app se pasa aparte | `payara-micro.jar --deploy app.war` |
+| Fast-jar (Quarkus) | `quarkus-run.jar` + `lib/` separadas: arranque rápido y capas Docker reutilizables | `app-authors` |
