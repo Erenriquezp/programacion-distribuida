@@ -16,6 +16,7 @@ build/
 .kotlin/
 .idea/
 *.iml
+.vscode/
 
 # Secretos
 .env

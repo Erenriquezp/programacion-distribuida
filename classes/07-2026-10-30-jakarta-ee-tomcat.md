@@ -18,7 +18,7 @@ Especificación de Eclipse Foundation para construir microservicios usando Jakar
 
 | Base Jakarta (Core Profile) | APIs MicroProfile |
 |---|---|
-| CDI, REST, JSON-B, JSON-P, Annotations, Interceptors | Config, REST Client, Fault Tolerance, Health, Telemetry (métricas y trazas; en MP 7 reemplaza a Metrics/OpenTracing), OpenAPI, JWT Auth |
+| CDI, REST, JSON-B, JSON-P, Annotations, Interceptors | Config, REST Client, Fault Tolerance, Health, Telemetry (métricas y trazas; reemplazó a OpenTracing en MP 6.0 y a Metrics en MP 7.0), OpenAPI, JWT Auth |
 
 - Implementaciones: Quarkus, Payara Micro, Open Liberty, Helidon MP, WildFly.
 - **Payara Micro** (bibliografía básica): runtime MicroProfile de un solo JAR; `java -jar payara-micro.jar --deploy app.war`; `--outputUberJar` genera un uber JAR; instancias en clúster automático (Hazelcast).
