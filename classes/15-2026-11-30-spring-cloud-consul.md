@@ -1,6 +1,6 @@
 # 15 · Spring Boot con Spring Cloud Consul
 
-Proyecto: [`app-customers`](../code/prog-distribuida/app-customers) (8090). Consul y registro manual en Quarkus: [nota 13](13-2026-11-23-service-discovery.md); health checks: [nota 14](14-2026-11-26-balanceo-health-checks.md).
+Proyecto: [`app-customers-spring`](../code/prog-distribuida/app-customers-spring) (8090). Consul y registro manual en Quarkus: [nota 13](13-2026-11-23-service-discovery.md); health checks: [nota 14](14-2026-11-26-balanceo-health-checks.md).
 
 ## Stack
 | Elemento | Versión / valor |

@@ -7,8 +7,19 @@ services:
       POSTGRES_DB: books-db
     ports:
       - "5432:5432"
+    volumes:
+      - ./deployment/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
   adminer:
     image: adminer
     restart: always
     ports:
       - "9090:8080"
+  consul:
+    image: hashicorp/consul:2.1
+    command: agent -dev -client=0.0.0.0
+    ports:
+      - "8500:8500"
+    # Los servicios se registran con el nombre del equipo: Consul debe resolverlo para los health checks.
+    # Windows ya define COMPUTERNAME; en Ubuntu ejecutar antes: export HOSTNAME
+    extra_hosts:
+      - "${COMPUTERNAME:-${HOSTNAME:-equipo}}:host-gateway"

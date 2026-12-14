@@ -52,7 +52,7 @@ spring:
 
 ## Comandos
 ```bash
-./gradlew :app-customers:bootRun
-./gradlew :app-customers:bootJar   # build/libs/app-customers-0.0.1-SNAPSHOT.jar
-java -jar build/libs/app-customers-0.0.1-SNAPSHOT.jar --server.port=8091
+./gradlew :app-customers-spring:bootRun
+./gradlew :app-customers-spring:bootJar   # build/libs/app-customers-spring-0.0.1-SNAPSHOT.jar
+java -jar build/libs/app-customers-spring-0.0.1-SNAPSHOT.jar --server.port=8091
 ```
